@@ -6,6 +6,20 @@ document.getElementById("btnIniciar").addEventListener("click", function () {
     let nombre = prompt("🚀 ¡Bienvenido al Generador de Nombres de Usuario!\n\nPor favor, ingresa tu nombre:");
     let apellido = prompt("Ahora ingresa tu apellido:");
 
+    // Verificacion que no hayan espacios vacios
+    nombre = nombre ? nombre.trim() : "";
+    apellido = apellido ? apellido.trim() : "";
+
+    if (nombre === "" || apellido === "") {
+        console.log("❌ Debes ingresar tanto el nombre como el apellido correctamente para generar el nombre de usuario.");
+        console.log("Por favor, vuelve a intentarlo.");
+        
+        // Alerta para continuar
+        alert("Debes ingresar tu nombre y apellido para continuar.");
+        
+        return; // No se genera nombre de usuario
+    }
+
     // Elegimos las letras segun intrucciones
     let inicialNombre = nombre.trim().slice(0, 1).toLowerCase();        // Primera letra del nombre
     let primerasTresApellido = apellido.trim().slice(0, 3).toLowerCase(); // Primeras 3 letras del apellido
