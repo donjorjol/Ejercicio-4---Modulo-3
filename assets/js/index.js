@@ -1,0 +1,28 @@
+// Generador de nombres de usuario con botón
+// Se ejecuta cuando el usuario hace clic en el botón
+document.getElementById("btnIniciar").addEventListener("click", function () {
+
+    // Datos en el prompt
+    let nombre = prompt("🚀 ¡Bienvenido al Generador de Nombres de Usuario!\n\nPor favor, ingresa tu nombre:");
+    let apellido = prompt("Ahora ingresa tu apellido:");
+
+    // Elegimos las letras segun intrucciones
+    let inicialNombre = nombre.trim().slice(0, 1).toLowerCase();        // Primera letra del nombre
+    let primerasTresApellido = apellido.trim().slice(0, 3).toLowerCase(); // Primeras 3 letras del apellido
+
+    //  Buscamos numero aleatorio
+    let numeroAleatorio = Math.floor(Math.random() * 90) + 10;
+
+    // Juntamos los datos para obtener el nombre de usuario usando +
+    let nombreUsuario = inicialNombre + primerasTresApellido + numeroAleatorio;
+
+    // Mostrar resultado
+    console.log("✅ ¡Nombre de usuario generado con éxito!");
+    console.log("Tu nuevo nombre de usuario es: " + nombreUsuario);
+
+    // Ventana para ver el nombre de usuario 
+    document.getElementById("usuarioGenerado").textContent = nombreUsuario;
+    const modal = new bootstrap.Modal(document.getElementById("modalResultado"));
+    modal.show();
+
+});
